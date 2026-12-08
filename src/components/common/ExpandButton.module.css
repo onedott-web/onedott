@@ -1,0 +1,189 @@
+/*
+ * From Uiverse.io by cssbuttons-io - https://uiverse.io/cssbuttons-io/massive-mayfly-74
+ * MIT License, Copyright (c) cssbuttons-io (cssbuttons.io)
+ */
+
+.expandBtn {
+  --eb-circle-bg: var(--brand-orange, #fc734d);
+  --eb-circle-border: transparent;
+  --eb-arrow-color: var(--color-on-accent, #02070a);
+  --eb-text-color: var(--color-text, #f4f8fc);
+  --eb-text-hover-color: var(--color-on-accent, #02070a);
+  --eb-height: 3rem;
+  --eb-min-width: 12rem;
+  --eb-arrow-left: 0.625rem;
+  --eb-arrow-shift: 1rem;
+  --eb-text-pad-left: 3.6rem;
+  --eb-text-pad-right: 1.35rem;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--eb-min-width);
+  height: var(--eb-height);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  vertical-align: middle;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  user-select: none;
+}
+
+.expandBtn:focus-visible {
+  outline: 2px solid var(--color-focus, #4cc0f5);
+  outline-offset: 4px;
+}
+
+/* Variants */
+.variantPrimary {
+  --eb-circle-bg: var(--brand-orange, #fc734d);
+  --eb-circle-border: transparent;
+  --eb-arrow-color: var(--color-on-accent, #02070a);
+  --eb-text-color: var(--color-text, #f4f8fc);
+  --eb-text-hover-color: var(--color-on-accent, #02070a);
+}
+
+.variantBlue {
+  --eb-circle-bg: var(--brand-blue, #0297de);
+  --eb-circle-border: transparent;
+  --eb-arrow-color: var(--color-on-accent, #02070a);
+  --eb-text-color: var(--color-text, #f4f8fc);
+  --eb-text-hover-color: var(--color-on-accent, #02070a);
+}
+
+.variantNavy {
+  --eb-circle-bg: var(--color-surface-raised, #102431);
+  --eb-circle-border: var(--color-border, #253c4b);
+  --eb-arrow-color: var(--color-text, #f4f8fc);
+  --eb-text-color: var(--color-text, #f4f8fc);
+  --eb-text-hover-color: var(--color-text, #f4f8fc);
+}
+
+.variantLight {
+  --eb-circle-bg: var(--color-text, #f4f8fc);
+  --eb-circle-border: transparent;
+  --eb-arrow-color: var(--color-on-accent, #02070a);
+  --eb-text-color: var(--color-text, #f4f8fc);
+  --eb-text-hover-color: var(--color-on-accent, #02070a);
+}
+
+/* Sizes */
+.sizeSm {
+  --eb-height: 2.5rem;
+  --eb-min-width: 10.5rem;
+  --eb-arrow-left: 0.45rem;
+  --eb-arrow-shift: 0.85rem;
+  --eb-text-pad-left: 3.1rem;
+  --eb-text-pad-right: 1.15rem;
+  font-size: 0.875rem;
+}
+
+.sizeMd {
+  --eb-height: 3rem;
+  --eb-min-width: 12rem;
+}
+
+.sizeLg {
+  --eb-height: 3.5rem;
+  --eb-min-width: 13.5rem;
+  --eb-arrow-left: 0.85rem;
+  --eb-arrow-shift: 1.15rem;
+  --eb-text-pad-left: 4.1rem;
+  --eb-text-pad-right: 1.65rem;
+  font-size: 1rem;
+}
+
+/* Expanding pill circle */
+.circle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: var(--eb-height);
+  height: var(--eb-height);
+  margin: 0;
+  background: var(--eb-circle-bg);
+  border: 1px solid var(--eb-circle-border);
+  border-radius: 999px;
+  transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+}
+
+.icon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+  background: var(--eb-arrow-color);
+  transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+}
+
+.arrow {
+  left: var(--eb-arrow-left);
+  width: 1.125rem;
+  height: 0.125rem;
+  background: none;
+}
+
+.arrow::before {
+  position: absolute;
+  content: "";
+  top: -0.26rem;
+  right: 0.0625rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-top: 0.125rem solid var(--eb-arrow-color);
+  border-right: 0.125rem solid var(--eb-arrow-color);
+  transform: rotate(45deg);
+}
+
+.buttonText {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-left: var(--eb-text-pad-left);
+  padding-right: var(--eb-text-pad-right);
+  color: var(--eb-text-color);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: all 0.45s cubic-bezier(0.65, 0, 0.076, 1);
+}
+
+/* Hover & keyboard focus-visible expansion */
+.expandBtn:not(:disabled):not([aria-disabled="true"]):hover .circle,
+.expandBtn:not(:disabled):not([aria-disabled="true"]):focus-visible .circle {
+  width: 100%;
+}
+
+.expandBtn:not(:disabled):not([aria-disabled="true"]):hover .arrow,
+.expandBtn:not(:disabled):not([aria-disabled="true"]):focus-visible .arrow {
+  background: var(--eb-arrow-color);
+  transform: translate(var(--eb-arrow-shift), 0);
+}
+
+.expandBtn:not(:disabled):not([aria-disabled="true"]):hover .buttonText,
+.expandBtn:not(:disabled):not([aria-disabled="true"]):focus-visible .buttonText {
+  color: var(--eb-text-hover-color);
+}
+
+/* Disabled */
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circle,
+  .icon,
+  .buttonText {
+    transition: none;
+  }
+}

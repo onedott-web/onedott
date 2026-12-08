@@ -1,26 +1,191 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  /* Brand Palette */
+  --brand-midnight: #02070A;
+  --brand-blue: #0297DE;
+  --brand-orange: #FC734D;
+
+  /* Supporting Palette */
+  --brand-deep-navy: #08151E;
+  --brand-slate-navy: #102431;
+  --brand-slate-border: #253C4B;
+  --brand-cool-white: #F4F8FC;
+  --brand-blue-grey: #A0B3C2;
+  --brand-light-blue: #4CC0F5;
+  --brand-light-blue-hover: #8DDCFF;
+  --brand-light-orange: #FF916F;
+
+  /* Semantic Tokens */
+  --color-bg: var(--brand-midnight);
+  --color-surface: var(--brand-deep-navy);
+  --color-surface-raised: var(--brand-slate-navy);
+  --color-border: var(--brand-slate-border);
+  --color-text: var(--brand-cool-white);
+  --color-text-muted: var(--brand-blue-grey);
+  --color-primary: var(--brand-orange);
+  --color-primary-hover: var(--brand-light-orange);
+  --color-link: var(--brand-light-blue);
+  --color-link-hover: var(--brand-light-blue-hover);
+  --color-focus: var(--brand-light-blue);
+  --color-on-accent: var(--brand-midnight);
+
+  /* Optional Reusable Atmospheric Glow */
+  --glow-brand: radial-gradient(
+      circle at 20% 20%,
+      rgba(2, 151, 222, 0.22),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(252, 115, 77, 0.18),
+      transparent 55%
+    );
+
+  /* Typography */
+  --font-display: var(--font-trt-groza), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --text-hero: clamp(3rem, 8vw, 8rem);
+  --text-section: clamp(2rem, 5vw, 4.5rem);
+  --text-body: 1rem;
+  --leading-body: 1.6;
+
+  /* Layout & Spacing */
+  --container-max: 80rem;
+  --page-gutter: clamp(1.25rem, 4vw, 4rem);
+  --section-spacing: clamp(4.5rem, 9vw, 9rem);
+
+  /* Corner Radii */
+  --radius-sm: 0.625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+
+  /* Motion Durations */
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-text);
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-border: var(--color-border);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-link: var(--color-link);
+  --color-link-hover: var(--color-link-hover);
+  --color-focus: var(--color-focus);
+  --color-on-accent: var(--color-on-accent);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-trt-groza), ui-sans-serif, system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: dark;
+    overflow: visible;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: var(--leading-body);
+    overflow: visible;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.08;
+  }
+
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  label {
+    font-weight: 500;
+  }
+
+  a {
+    color: var(--color-link);
+    transition: color var(--duration-fast) ease;
+  }
+
+  a:hover {
+    color: var(--color-link-hover);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--brand-orange);
+    color: var(--color-on-accent);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.site-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.section-padding {
+  padding-block: var(--section-spacing);
 }

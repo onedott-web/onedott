@@ -1,5 +1,14 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+
+const trtGroza = localFont({
+  src: "../fonts/TRT Groza Medium/TRTGrozaDemo-Medium-BF695c98014e02c.ttf",
+  weight: "500",
+  style: "normal",
+  display: "swap",
+  variable: "--font-trt-groza",
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,7 +29,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${trtGroza.variable} ${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
