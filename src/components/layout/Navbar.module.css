@@ -1,0 +1,531 @@
+.navRoot {
+  --nav-goo-bg: #0b1923;
+  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: fixed;
+  top: 1rem;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: 0.75rem;
+  pointer-events: none;
+  animation: navEnter 420ms var(--nav-ease) both;
+}
+
+@keyframes navEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gooFilterSvg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.desktopBar {
+  position: relative;
+  display: none;
+  align-items: center;
+  pointer-events: auto;
+  filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.55));
+}
+
+@media (min-width: 768px) {
+  .desktopBar {
+    display: inline-flex;
+  }
+}
+
+/* Gooey background layer ONLY */
+.gooLayer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  user-select: none;
+  filter: url(#onedott-nav-goo);
+}
+
+.gooLogoPill {
+  display: flex;
+  align-items: center;
+  height: 3.5rem;
+  padding-inline: 1.15rem;
+  border-radius: 999px;
+  background-color: var(--nav-goo-bg);
+  flex-shrink: 0;
+}
+
+.gooBridge {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-inline: -0.55rem;
+  background-color: var(--nav-goo-bg);
+  flex-shrink: 0;
+}
+
+.gooPill {
+  display: flex;
+  align-items: center;
+  height: 3.5rem;
+  padding: 0.375rem;
+  border-radius: 999px;
+  background-color: var(--nav-goo-bg);
+}
+
+.gooMirrorLinks {
+  display: flex;
+  align-items: center;
+  padding-inline: 0.375rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: transparent;
+}
+
+.gooMirrorLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  white-space: nowrap;
+}
+
+.gooMirrorDivider {
+  width: 0.375rem;
+  height: 0.875rem;
+}
+
+.gooMirrorCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.15rem 0.5rem 0.55rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: transparent;
+  white-space: nowrap;
+}
+
+/* Sharp Foreground Layer */
+.foregroundLayer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+}
+
+.logoPod {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3.5rem;
+  padding-inline: 1.15rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: transform 220ms var(--nav-ease);
+}
+
+.logoPod:hover {
+  transform: scale(1.03);
+}
+
+.logoPod:focus-visible {
+  outline: 2px solid var(--color-focus, #4cc0f5);
+  outline-offset: 3px;
+}
+
+.bridgeSpacer {
+  width: 0.65rem;
+  flex-shrink: 0;
+}
+
+/* Centre Pill with Thin Inset Outline */
+.centrePillWrap {
+  display: flex;
+  align-items: center;
+  height: 3.5rem;
+  padding: 0.375rem;
+  border-radius: 999px;
+}
+
+.centrePillInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-inline: 0.375rem;
+  border-radius: 999px;
+}
+
+.slidingHighlight {
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  left: 0;
+  border-radius: 999px;
+  background-color: var(--color-text, #f4f8fc);
+  pointer-events: none;
+  transition:
+    transform 260ms var(--nav-ease),
+    width 260ms var(--nav-ease),
+    opacity 180ms var(--nav-ease);
+}
+
+.navItem {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+}
+
+.navItem + .navItem {
+  margin-left: 0.375rem;
+}
+
+.navLink {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-muted, #a0b3c2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 180ms var(--nav-ease);
+}
+
+.navLink:hover,
+.navLink:focus-visible,
+.navLinkActive {
+  color: var(--color-text, #f4f8fc);
+}
+
+.navLinkHighlighted,
+.navLinkHighlighted:hover,
+.navLinkHighlighted:focus-visible {
+  color: var(--color-on-accent, #02070a);
+}
+
+.navLink:focus-visible {
+  outline: 2px solid var(--color-focus, #4cc0f5);
+  outline-offset: -2px;
+}
+
+.activeMarker {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 999px;
+  background-color: var(--brand-blue, #0297de);
+  flex-shrink: 0;
+}
+
+/* Right CTA Pill with Thin Inset Outline */
+.ctaPillWrap {
+  display: flex;
+  align-items: center;
+  height: 3.5rem;
+  padding: 0.375rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 220ms var(--nav-ease);
+}
+
+.ctaPillWrap:hover {
+  transform: scale(1.03);
+}
+
+.ctaPillWrap:active {
+  transform: scale(0.98);
+}
+
+.ctaPillWrap:focus-visible {
+  outline: 2px solid var(--color-focus, #4cc0f5);
+  outline-offset: 3px;
+}
+
+.ctaPillInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 0 1.15rem 0 0.55rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text, #f4f8fc);
+  white-space: nowrap;
+}
+
+.ctaDotTrack {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.ctaDot {
+  position: absolute;
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 999px;
+  background-color: var(--brand-orange, #fc734d);
+  transform: scale(1);
+  transition: transform 260ms var(--nav-ease);
+}
+
+.ctaArrow {
+  position: relative;
+  z-index: 1;
+  color: var(--color-on-accent, #02070a);
+  opacity: 0;
+  transform: translate(-2px, 2px);
+  transition:
+    opacity 180ms var(--nav-ease),
+    transform 260ms var(--nav-ease);
+}
+
+.ctaPillWrap:hover .ctaDot,
+.ctaPillWrap:focus-visible .ctaDot {
+  transform: scale(2.15);
+}
+
+.ctaPillWrap:hover .ctaArrow,
+.ctaPillWrap:focus-visible .ctaArrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Mobile Compact Bar */
+.mobileBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 24rem;
+  pointer-events: auto;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
+}
+
+@media (min-width: 768px) {
+  .mobileBar {
+    display: none;
+  }
+}
+
+.mobileGooLayer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  filter: url(#onedott-nav-goo);
+}
+
+.mobileGooLogoPill {
+  display: flex;
+  align-items: center;
+  height: 3rem;
+  padding-inline: 0.9rem;
+  border-radius: 999px;
+  background-color: var(--nav-goo-bg);
+}
+
+.mobileGooCircle {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background-color: var(--nav-goo-bg);
+}
+
+.mobileLogoPod {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3rem;
+  padding-inline: 0.9rem;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.mobileLogoPod:focus-visible {
+  outline: 2px solid var(--color-focus, #4cc0f5);
+  outline-offset: 3px;
+}
+
+.mobileMenuBtn {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text, #f4f8fc);
+  cursor: pointer;
+}
+
+.mobileMenuBtn:focus-visible {
+  outline: 2px solid var(--color-focus, #4cc0f5);
+  outline-offset: 3px;
+}
+
+/* Mobile Dropdown Panel */
+.mobilePanel {
+  width: min(100%, 24rem);
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-lg, 1.5rem);
+  background-color: var(--nav-goo-bg);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  pointer-events: auto;
+  animation: panelEnter 220ms var(--nav-ease);
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mobilePanelInner {
+  border-radius: 1.125rem;
+  border: 1px solid rgba(244, 248, 252, 0.1);
+  padding: 0.5rem;
+}
+
+.mobileNavList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mobileNavLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  padding-inline: 0.875rem;
+  border-radius: var(--radius-sm, 0.625rem);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-muted, #a0b3c2);
+  text-decoration: none;
+  transition:
+    background-color 180ms var(--nav-ease),
+    color 180ms var(--nav-ease);
+}
+
+.mobileNavLink:hover,
+.mobileNavLink:focus-visible {
+  background-color: rgba(244, 248, 252, 0.06);
+  color: var(--color-text, #f4f8fc);
+}
+
+.mobileNavLinkActive,
+.mobileNavLinkActive:hover,
+.mobileNavLinkActive:focus-visible {
+  background-color: var(--color-text, #f4f8fc);
+  color: var(--color-on-accent, #02070a);
+}
+
+.mobileNavLink:focus-visible {
+  outline: 2px solid var(--color-focus, #4cc0f5);
+  outline-offset: 2px;
+}
+
+.mobileCtaRow {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(244, 248, 252, 0.1);
+}
+
+.mobileCtaLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background-color: var(--brand-orange, #fc734d);
+  color: var(--color-on-accent, #02070a);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.mobileCtaLink:focus-visible {
+  outline: 2px solid var(--color-focus, #4cc0f5);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navRoot,
+  .mobilePanel {
+    animation: none;
+  }
+
+  .logoPod,
+  .logoDot,
+  .slidingHighlight,
+  .navLink,
+  .ctaPillWrap,
+  .ctaPillInner,
+  .ctaDot,
+  .ctaArrow,
+  .mobileNavLink {
+    transition-duration: 0ms;
+  }
+
+  .logoPod:hover,
+  .ctaPillWrap:hover,
+  .ctaPillWrap:active {
+    transform: none;
+  }
+
+  .logoPod:hover .logoDot,
+  .logoPod:focus-visible .logoDot {
+    transform: none;
+  }
+}

@@ -69,6 +69,16 @@
   /* Motion Durations */
   --duration-fast: 160ms;
   --duration-base: 280ms;
+
+  /* Light Section Tokens (Cool White sections) */
+  --color-light-bg: #F4F8FC;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-raised: #E7F0F7;
+  --color-light-border: #CBD8E3;
+  --color-light-text: #02070A;
+  --color-light-text-muted: #425869;
+  --color-light-link: #027AB5;
+  --color-light-link-hover: #025E8C;
 }
 
 @theme inline {
@@ -105,6 +115,7 @@
   html {
     color-scheme: dark;
     overflow: visible;
+    scroll-padding-top: 6.5rem;
   }
 
   body {
@@ -188,4 +199,22 @@
 
 .section-padding {
   padding-block: var(--section-spacing);
+}
+
+main > section:first-of-type {
+  padding-top: max(var(--section-spacing), 7rem);
+}
+
+.surface-light {
+  background-color: var(--color-light-bg);
+  color: var(--color-light-text);
+  --color-bg: var(--color-light-bg);
+  --color-surface: var(--color-light-surface);
+  --color-surface-raised: var(--color-light-surface-raised);
+  --color-border: var(--color-light-border);
+  --color-text: var(--color-light-text);
+  --color-text-muted: var(--color-light-text-muted);
+  --color-link: var(--color-light-link);
+  --color-link-hover: var(--color-light-link-hover);
+  --color-focus: var(--brand-blue);
 }

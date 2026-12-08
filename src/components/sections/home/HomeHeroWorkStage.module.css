@@ -1,0 +1,169 @@
+.stage {
+  --hero-ink: var(--brand-midnight, #02070a);
+  --hero-paper: var(--color-light-bg, #f4f8fc);
+  --hero-dot: var(--brand-orange, #fc734d);
+  position: relative;
+  isolation: isolate;
+  background: var(--hero-ink);
+}
+
+.heroShell {
+  width: 100%;
+  padding: 0;
+}
+
+.hero {
+  --hero-gutter: clamp(1.25rem, 5vw, 5rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 100%;
+  min-block-size: 100svh;
+  margin-inline: auto;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(7.5rem, 16svh, 10rem) var(--hero-gutter)
+    clamp(7rem, 18svh, 10.5rem);
+  border: 0;
+  border-radius: 0;
+  background: var(--hero-ink);
+  color: #f4f8fc;
+}
+
+.lighting,
+.columns,
+.horizon {
+  pointer-events: none;
+  position: absolute;
+}
+
+.lighting {
+  z-index: -1;
+  inset: -12% -3% -5%;
+  background:
+    radial-gradient(ellipse 28% 36% at 50% 100%, #fc734d 0%, rgb(252 115 77 / 78%) 30%, transparent 100%),
+    radial-gradient(ellipse 46% 58% at 50% 88%, rgb(2 151 222 / 83%) 0%, rgb(2 87 171 / 46%) 48%, transparent 100%),
+    radial-gradient(ellipse 22% 40% at 50% 48%, rgb(2 62 125 / 28%), transparent 100%),
+    linear-gradient(180deg, #02070a 8%, #04101f 71%, #081829 100%);
+}
+
+.columns {
+  inset: 15% 0 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(1 12 26 / 52%) 0 1px,
+    transparent 2px 5px,
+    rgb(92 198 255 / 32%) 6px,
+    transparent 7px 9px
+  );
+  mask-image: radial-gradient(
+    ellipse 54% 55% at 50% 83%,
+    #000 20%,
+    rgb(0 0 0 / 82%) 45%,
+    transparent 100%
+  );
+}
+
+.horizon {
+  inset: 44% 0 0;
+  background:
+    radial-gradient(ellipse 20% 37% at 50% 106%, rgb(255 202 156 / 83%), rgb(252 115 77 / 24%) 62%, transparent 100%),
+    radial-gradient(ellipse 48% 30% at 50% 117%, rgb(252 115 77 / 58%), transparent 100%);
+}
+
+.content {
+  position: relative;
+  inline-size: min(100%, 66rem);
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display, var(--font-trt-groza, system-ui)), sans-serif;
+  font-size: clamp(3.75rem, 7.9vw, 8.15rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.058em;
+  text-wrap: balance;
+}
+
+.title span {
+  color: #dceeff;
+}
+
+.description {
+  max-inline-size: 34rem;
+  margin: clamp(1.25rem, 3.8vh, 2rem) auto 0;
+  color: #c1d4e6;
+  font-size: clamp(1rem, 1.46vw, 1.25rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-block-start: clamp(1.5rem, 4vh, 2.4rem);
+}
+
+.heroDot,
+.travellingDot,
+.workDot {
+  display: block;
+  border-radius: 50%;
+  background: var(--hero-dot);
+}
+
+.heroDot {
+  position: absolute;
+  inset-inline-start: calc(50% - 9px);
+  inset-block-end: clamp(2rem, 8svh, 5rem);
+  inline-size: 18px;
+  block-size: 18px;
+  box-shadow: 0 0 24px rgb(252 115 77 / 52%);
+}
+
+.travellingDot {
+  position: absolute;
+  z-index: 20;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 18px;
+  block-size: 18px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.workDot {
+  flex: none;
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+@media (max-width: 639px) {
+  .hero {
+    min-block-size: 100svh;
+    padding-block: 7rem 6.5rem;
+  }
+
+  .title {
+    font-size: clamp(2.65rem, 11vw, 4rem);
+  }
+
+  .desktopBreak {
+    display: none;
+  }
+
+  .lighting {
+    inset-inline: -26%;
+  }
+}
+
+@media (max-width: 365px) {
+  .actions > a {
+    inline-size: min(100%, 14rem);
+    justify-content: center;
+  }
+}
